@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+    environment:
+      - MYSQL_ROOT_PASSWORD=mypassword123
+
+  db:
+    image: mysql:8.0
+    environment:
+      - MYSQL_ROOT_PASSWORD=mypassword123
+      - MYSQL_DATABASE=myappdb
+    ports:
+      - "3306:3306"
